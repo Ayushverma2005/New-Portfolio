@@ -3,9 +3,9 @@ import useScrollAnimation from "@/hooks/useScrollAnimation";
 import techBg from "@/assets/tech-network.jpg";
 
 const socialLinks = [
-  { icon: Mail, label: "ayushverma5765@gmail.com", href: "mailto:ayushverma5765@gmail.com", color: "from-red-500/20 to-orange-500/20" },
-  { icon: Linkedin, label: "LinkedIn Profile", href: "https://www.linkedin.com/in/ayush-v-649974260/", color: "from-blue-500/20 to-cyan-500/20" },
-  { icon: Github, label: "GitHub Profile", href: "https://github.com/ayushverma-22", color: "from-gray-500/20 to-slate-500/20" },
+  { icon: Mail, label: "daringkhiladi23@gmail.com", href: "mailto:daringkhiladi23@gmail.com", color: "from-red-500/20 to-orange-500/20" },
+  { icon: Linkedin, label: "LinkedIn Profile", href: "https://www.linkedin.com/in/ayush-verma-988256299/", color: "from-blue-500/20 to-cyan-500/20" },
+  { icon: Github, label: "GitHub Profile", href: "https://github.com/Ayushverma2005", color: "from-gray-500/20 to-slate-500/20" },
   { icon: Globe, label: "Portfolio Website", href: "https://ayush-verma-portfolio.lovable.app/", color: "from-primary/20 to-red-400/20" },
 ];
 

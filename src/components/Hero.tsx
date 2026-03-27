@@ -118,48 +118,43 @@ const Hero = () => {
         {/* LEFT */}
         <div className="flex-1 text-center lg:text-left">
           <div
-            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-sm text-muted-foreground mb-6 transition-all duration-700 ${
-              showName ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-sm text-muted-foreground mb-6 transition-all duration-700 ${showName ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             <MapPin className="w-3.5 h-3.5 text-primary" />
             Delhi, India
           </div>
 
           <h1
-            className={`font-display text-5xl md:text-7xl font-bold mb-4 transition-all duration-700 ${
-              showName ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`font-display text-5xl md:text-7xl font-bold mb-4 transition-all duration-700 ${showName ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             Ayush <span className="text-gradient animate-shimmer bg-[length:200%_100%]">Verma</span>
           </h1>
 
           <div
-            className={`font-display text-xl md:text-2xl mb-6 h-8 transition-all duration-700 ${
-              showRole ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`font-display text-xl md:text-2xl mb-6 h-8 transition-all duration-700 ${showRole ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             <span className="text-primary">{displayText}</span>
             <span className="inline-block w-0.5 h-6 bg-primary ml-0.5 animate-blink align-middle" />
           </div>
 
           <p
-            className={`text-muted-foreground max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed transition-all duration-700 ${
-              showTagline ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`text-muted-foreground max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed transition-all duration-700 ${showTagline ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             Passionate about building intelligent systems that bridge the gap between cutting-edge AI research and real-world applications.
           </p>
 
           <div
-            className={`flex flex-wrap gap-3 justify-center lg:justify-start transition-all duration-700 ${
-              showLinks ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`flex flex-wrap gap-3 justify-center lg:justify-start transition-all duration-700 ${showLinks ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             {[
-              { href: "mailto:ayushverma5765@gmail.com", icon: Mail, label: "Email", primary: true },
-              { href: "https://www.linkedin.com/in/ayush-v-649974260/", icon: Linkedin, label: "LinkedIn" },
-              { href: "https://github.com/ayushverma-22", icon: Github, label: "GitHub" },
+              { href: "mailto:daringkhiladi23@gmail.com", icon: Mail, label: "Email", primary: true },
+              { href: "https://www.linkedin.com/in/ayush-verma-988256299/", icon: Linkedin, label: "LinkedIn" },
+              { href: "https://github.com/Ayushverma2005", icon: Github, label: "GitHub" },
               { href: "https://ayush-verma-portfolio.lovable.app/", icon: Globe, label: "Portfolio" },
             ].map((link) => (
               <a
@@ -167,11 +162,10 @@ const Hero = () => {
                 href={link.href}
                 target={link.primary ? undefined : "_blank"}
                 rel={link.primary ? undefined : "noopener noreferrer"}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                  link.primary
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-primary/25"
-                    : "border border-border hover:border-primary/50 hover:bg-primary/5 hover:shadow-primary/10"
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${link.primary
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-primary/25"
+                  : "border border-border hover:border-primary/50 hover:bg-primary/5 hover:shadow-primary/10"
+                  }`}
               >
                 <link.icon className="w-4 h-4" /> {link.label}
               </a>
@@ -181,9 +175,8 @@ const Hero = () => {
 
         {/* RIGHT AV */}
         <div
-          className={`flex-shrink-0 transition-all duration-1000 ${
-            showName ? "opacity-100 scale-100" : "opacity-0 scale-90"
-          }`}
+          className={`flex-shrink-0 transition-all duration-1000 ${showName ? "opacity-100 scale-100" : "opacity-0 scale-90"
+            }`}
         >
           <div className="relative group">
             <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-primary via-red-400 to-primary opacity-25 blur-md animate-spin-slow" />
