@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
+// useState used by SkillChip
 import useScrollAnimation from "@/hooks/useScrollAnimation";
 
 const skillCategories = [
@@ -6,11 +7,12 @@ const skillCategories = [
     title: "Languages",
     icon: "💻",
     skills: [
+      { name: "Java", level: 90 },
       { name: "Python", level: 90 },
-      { name: "JavaScript", level: 80 },
-      { name: "TypeScript", level: 75 },
-      { name: "C++", level: 65 },
+      /*{ name: "JavaScript", level: 80 },*/
+      { name: "C", level: 65 },
       { name: "SQL", level: 70 },
+      /*{ name: "HTML/CSS", level: 90 },*/
     ],
   },
   {
@@ -19,7 +21,7 @@ const skillCategories = [
     skills: [
       { name: "TensorFlow", level: 85 },
       { name: "PyTorch", level: 75 },
-      { name: "scikit-learn", level: 80 },
+      { name: "Scikit-Learn", level: 80 },
       { name: "Keras", level: 80 },
       { name: "OpenCV", level: 70 },
       { name: "NLTK", level: 75 },
@@ -33,8 +35,7 @@ const skillCategories = [
     icon: "🎨",
     skills: [
       { name: "React", level: 80 },
-      { name: "HTML5", level: 90 },
-      { name: "CSS3", level: 85 },
+      { name: "Next.js", level: 90 },
       { name: "Tailwind CSS", level: 80 },
     ],
   },
@@ -42,20 +43,17 @@ const skillCategories = [
     title: "Backend",
     icon: "⚙️",
     skills: [
-      { name: "Flask", level: 80 },
+      /*{ name: "Flask", level: 80 },*/
       { name: "FastAPI", level: 75 },
-      { name: "Node.js", level: 70 },
-      { name: "REST APIs", level: 85 },
+      /*{ name: "Node.js", level: 70 },*/
     ],
   },
   {
     title: "Database",
     icon: "🗄️",
     skills: [
-      { name: "PostgreSQL", level: 75 },
-      { name: "MongoDB", level: 70 },
-      { name: "MySQL", level: 75 },
-      { name: "Firebase", level: 65 },
+      /*{ name: "PostgreSQL", level: 75 },*/
+      { name: "MySQL", level: 75 }
     ],
   },
   {
@@ -65,132 +63,165 @@ const skillCategories = [
       { name: "Git", level: 85 },
       { name: "GitHub", level: 85 },
       { name: "Docker", level: 65 },
-      { name: "Linux", level: 70 },
-      { name: "VS Code", level: 90 },
-      { name: "Jupyter", level: 85 },
+      { name: "Vercel", level: 70 },
+      { name: "Streamlit", level: 90 },
+      { name: "Cursor", level: 85 },
     ],
   },
 ];
 
-const Skills = () => {
-  const { ref, isVisible, blurClass } = useScrollAnimation();
-  const [activeCategory, setActiveCategory] = useState(0);
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+/* ——— Magnetic‑glow skill chip ——— */
+const SkillChip = ({
+  name,
+  index,
+  isVisible,
+}: {
+  name: string;
+  index: number;
+  isVisible: boolean;
+}) => {
+  const chipRef = useRef<HTMLDivElement>(null);
+  const [glowPos, setGlowPos] = useState({ x: 50, y: 50 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!chipRef.current) return;
+      const rect = chipRef.current.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      setGlowPos({ x, y });
+    },
+    []
+  );
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
+    <div
+      ref={chipRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="relative group cursor-default"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? "translateY(0) scale(1)" : "translateY(16px) scale(0.92)",
+        transition: `all 0.5s cubic-bezier(0.22, 1, 0.36, 1) ${index * 60}ms`,
+      }}
+    >
+      {/* Glow layer */}
+      <div
+        className="absolute -inset-[1px] rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[2px]"
+        style={{
+          background: `radial-gradient(circle at ${glowPos.x}% ${glowPos.y}%, hsl(var(--primary) / 0.55), transparent 70%)`,
+        }}
+      />
+
+      {/* Chip body */}
+      <div
+        className="relative px-4 py-2.5 rounded-xl border border-border/60 bg-card/90 backdrop-blur-sm
+                    flex items-center gap-2.5 transition-all duration-300
+                    group-hover:border-primary/50 group-hover:bg-primary/[0.06] group-hover:shadow-lg group-hover:shadow-primary/10"
+      >
+        {/* Dot indicator */}
+        <span
+          className="w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-500"
+          style={{
+            background: isHovered
+              ? "hsl(var(--primary))"
+              : "hsl(var(--muted-foreground) / 0.4)",
+            boxShadow: isHovered
+              ? "0 0 8px hsl(var(--primary) / 0.6)"
+              : "none",
+            transform: isHovered ? "scale(1.4)" : "scale(1)",
+          }}
+        />
+
+        <span
+          className="text-sm font-medium transition-colors duration-300 whitespace-nowrap"
+          style={{
+            color: isHovered
+              ? "hsl(var(--primary))"
+              : "hsl(var(--foreground) / 0.8)",
+          }}
+        >
+          {name}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+/* ——— Main Skills component ——— */
+const Skills = () => {
+  const { ref, isVisible, blurClass } = useScrollAnimation();
+  return (
+    <section id="skills" className="py-16 sm:py-24 relative overflow-hidden">
+      {/* Ambient bg */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/3 rounded-full blur-[150px]" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10" ref={ref}>
+      <div className="container mx-auto px-4 sm:px-6 relative z-10" ref={ref}>
+        {/* Heading */}
         <div className={`transition-all duration-1000 ${blurClass}`}>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-2">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-2">
             Tech <span className="text-gradient">Stack</span>
           </h2>
           <div className="w-16 h-1 bg-primary rounded mb-10" />
         </div>
 
-        {/* Category tabs */}
-        <div className={`flex flex-wrap gap-2 mb-8 transition-all duration-1000 delay-100 ${blurClass}`}>
-          {skillCategories.map((cat, i) => (
-            <button
+        {/* Skill cards grid */}
+        <div
+          className={`grid gap-6 md:grid-cols-2 lg:grid-cols-3 transition-all duration-1000 delay-200 ${blurClass}`}
+        >
+          {skillCategories.map((cat) => (
+            <div
               key={cat.title}
-              onClick={() => setActiveCategory(i)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                activeCategory === i
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-105"
-                  : "bg-card border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground hover:bg-primary/5"
-              }`}
+              className="rounded-2xl border border-border/50 bg-card/60 backdrop-blur-sm p-6
+                         transition-all duration-500 hover:border-primary/30 hover:bg-card/80
+                         skill-tab-content group/card"
             >
-              <span className={`transition-transform duration-300 ${activeCategory === i ? "scale-125" : ""}`}>{cat.icon}</span>
-              {cat.title}
-            </button>
-          ))}
-        </div>
-
-        {/* Active category skills */}
-        <div className={`transition-all duration-1000 delay-200 ${blurClass}`}>
-          <div key={activeCategory} className="rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-8 skill-tab-content">
-            <div className="flex items-center gap-3 mb-8">
-              <span className="text-3xl">{skillCategories[activeCategory].icon}</span>
-              <h3 className="font-display text-2xl font-bold text-primary">{skillCategories[activeCategory].title}</h3>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              {skillCategories[activeCategory].skills.map((skill, si) => (
-                <div
-                  key={skill.name}
-                  className="group relative"
-                  onMouseEnter={() => setHoveredSkill(skill.name)}
-                  onMouseLeave={() => setHoveredSkill(null)}
-                >
-                  <div className="flex justify-between items-center mb-2">
-                    <span className={`text-sm font-medium transition-all duration-300 ${hoveredSkill === skill.name ? "text-primary translate-x-1" : "text-foreground/80"}`}>
-                      {skill.name}
-                    </span>
-                    <span className={`text-xs font-mono tabular-nums transition-all duration-500 ${hoveredSkill === skill.name ? "text-primary scale-110" : "text-muted-foreground"}`}>
-                      {skill.level}%
-                    </span>
-                  </div>
-
-                  {/* Progress bar track */}
-                  <div className="h-3 w-full rounded-full bg-secondary/80 overflow-hidden relative">
-                    {/* Animated stripe overlay */}
-                    <div
-                      className={`absolute inset-0 transition-opacity duration-500 ${hoveredSkill === skill.name ? "opacity-100" : "opacity-0"}`}
-                      style={{
-                        backgroundImage: "repeating-linear-gradient(90deg, transparent, transparent 6px, hsl(var(--primary) / 0.08) 6px, hsl(var(--primary) / 0.08) 12px)",
-                      }}
-                    />
-
-                    {/* Fill bar */}
-                    <div
-                      className="h-full rounded-full relative overflow-hidden transition-all duration-1000 ease-out"
-                      style={{
-                        width: isVisible ? `${skill.level}%` : "0%",
-                        transitionDelay: `${si * 100 + 300}ms`,
-                        background: `linear-gradient(90deg, hsl(var(--primary)), hsl(0 72% 60%), hsl(var(--primary)))`,
-                        backgroundSize: "200% 100%",
-                        animation: isVisible ? "shimmer 3s linear infinite" : "none",
-                        animationDelay: `${si * 200}ms`,
-                      }}
-                    >
-                      {/* Inner shine */}
-                      <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent" />
-
-                      {/* Glow pulse at end */}
-                      <div
-                        className={`absolute right-0 top-0 bottom-0 w-4 rounded-full transition-opacity duration-700 ${isVisible ? "opacity-100" : "opacity-0"}`}
-                        style={{
-                          background: "radial-gradient(circle at right, hsl(var(--primary) / 0.8), transparent)",
-                          transitionDelay: `${si * 100 + 800}ms`,
-                        }}
-                      />
-                    </div>
-                  </div>
+              {/* Card header */}
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-xl
+                                group-hover/card:bg-primary/15 group-hover/card:border-primary/30 transition-all duration-300">
+                  {cat.icon}
                 </div>
-              ))}
+                <div>
+                  <h3 className="font-display text-base font-semibold text-foreground/90">
+                    {cat.title}
+                  </h3>
+                  <span className="text-[11px] text-muted-foreground">
+                    {cat.skills.length} {cat.skills.length === 1 ? "skill" : "skills"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Skill chips */}
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill, si) => (
+                  <SkillChip
+                    key={skill.name}
+                    name={skill.name}
+                    index={si}
+                    isVisible={isVisible}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          ))}
         </div>
 
-        {/* Mini overview grid */}
-        <div className={`grid grid-cols-3 sm:grid-cols-6 gap-3 mt-8 transition-all duration-1000 delay-300 ${blurClass}`}>
-          {skillCategories.map((cat, i) => (
-            <button
-              key={cat.title}
-              onClick={() => setActiveCategory(i)}
-              className={`p-3 rounded-xl border text-center transition-all duration-300 hover:-translate-y-1 ${
-                activeCategory === i
-                  ? "border-primary/50 bg-primary/10 shadow-md shadow-primary/10"
-                  : "border-border bg-card/50 hover:border-primary/30"
-              }`}
-            >
-              <span className="text-xl block mb-1">{cat.icon}</span>
-              <span className="text-[10px] text-muted-foreground font-medium">{cat.skills.length} skills</span>
-            </button>
-          ))}
+        {/* Total skills counter */}
+        <div
+          className={`mt-10 flex items-center justify-center gap-3 text-muted-foreground text-sm transition-all duration-1000 delay-400 ${blurClass}`}
+        >
+          <div className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-border" />
+          <span className="font-mono tabular-nums">
+            {skillCategories.reduce((sum, c) => sum + c.skills.length, 0)}
+          </span>
+          <span>technologies & counting</span>
+          <div className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-border" />
         </div>
       </div>
     </section>

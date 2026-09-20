@@ -5,7 +5,7 @@
 A modern, animated personal portfolio with a dark theme featuring red, black, and white colors.
 
 ## 1. Hero Section
-- Bold animated entrance with your name "Ayush Verma" and role "AI/ML Engineer | Backend Developer"
+- Bold animated entrance with your name "Ayush Verma" and role "AI/ML Engineer"
 - Professional tagline from your summary
 - Contact links (email, LinkedIn, GitHub, portfolio)
 - Location badge (Delhi, India)
@@ -33,7 +33,7 @@ A modern, animated personal portfolio with a dark theme featuring red, black, an
 
 ## 5. Education & Certifications
 - Timeline-style layout showing:
-  - B.Tech in AI/ML at GGSIPU (2023-2027, CGPA: 8.531)
+  - B.Tech in AI/ML at GGSIPU (2023-2027, CGPA: 8.662)
   - Minor Degree at IIT Ropar (2025-2026)
   - IBM Chatbot Certification
 - Red accent timeline connector

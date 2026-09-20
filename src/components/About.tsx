@@ -3,7 +3,7 @@ import useScrollAnimation from "@/hooks/useScrollAnimation";
 import Education from "@/components/Education";
 
 const stats = [
-  { value: "8.531", label: "CGPA" },
+  { value: "8.662", label: "CGPA" },
   { value: "2+", label: "Projects" },
   { value: "6+", label: "Tech Skills" },
 ];
@@ -13,10 +13,10 @@ const About = () => {
   const [imgHover, setImgHover] = useState(false);
 
   return (
-    <section id="about" className="py-24 relative">
-      <div className="container mx-auto px-6" ref={ref}>
+    <section id="about" className="py-16 sm:py-24 relative">
+      <div className="container mx-auto px-4 sm:px-6" ref={ref}>
         <div className={`transition-all duration-1000 ${blurClass}`}>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-2">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-2">
             About <span className="text-gradient">Me</span>
           </h2>
           <div className="w-16 h-1 bg-primary rounded mb-10" />
@@ -38,16 +38,16 @@ const About = () => {
 
           {/* Text */}
           <div className="flex-1">
-            <p className="text-muted-foreground leading-relaxed text-lg mb-4">
+            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base lg:text-lg mb-4">
               I'm a passionate B.Tech student in AI & Machine Learning at Guru Gobind Singh Indraprastha University, 
               with a strong foundation in building intelligent systems. I specialize in developing real-world AI/ML 
               solutions — from music genre classification using deep learning to sentiment analysis for financial markets.
             </p>
-            <p className="text-muted-foreground leading-relaxed text-lg mb-4">
+            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base lg:text-lg mb-4">
               My expertise spans Python, TensorFlow, scikit-learn, and modern backend technologies like Flask and FastAPI. 
               I'm also pursuing a Minor Degree in AI/ML from IIT Ropar, deepening my understanding of advanced concepts.
             </p>
-            <p className="text-muted-foreground leading-relaxed text-lg mb-8">
+            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base lg:text-lg mb-6 sm:mb-8">
               I thrive at the intersection of machine learning and software engineering, building 
               end-to-end pipelines that transform raw data into actionable insights.
             </p>
@@ -60,8 +60,8 @@ const About = () => {
                   className={`text-center p-4 rounded-xl border border-border bg-card/50 hover:border-primary/50 hover:bg-primary/5 transition-all duration-500 hover:-translate-y-1 ${isVisible ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-4 blur-sm"}`}
                   style={{ transitionDelay: isVisible ? `${600 + i * 150}ms` : "0ms" }}
                 >
-                  <div className="font-display text-2xl font-bold text-primary">{stat.value}</div>
-                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-primary">{stat.value}</div>
+                  <div className="text-[10px] sm:text-xs text-muted-foreground mt-1">{stat.label}</div>
                 </div>
               ))}
             </div>
